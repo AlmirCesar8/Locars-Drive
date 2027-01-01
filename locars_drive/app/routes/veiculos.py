@@ -101,5 +101,46 @@ def adicionar_veiculo():
                 error_message = 'Erro: Já existe um veículo com esta placa cadastrada.'
             flash(error_message, 'error')
 
-    # Se GET ou validação falhar, renderiza o formulário
-    return render_template('admin/adicionar_veiculo.html', form=form, title="Cadastrar Novo Veículo")
+@veiculos_bp.route('/<int:veiculo_id>')
+def detalhe_veiculo(veiculo_id):
+    return render_template('detalhe_veiculo.html', veiculo_id=veiculo_id)
+
+# Rotas de API REST
+@veiculos_bp.route('/veiculos', methods=['GET'])
+def listar_veiculos():
+    return jsonify(VEICULOS_MOCK)
+
+@veiculos_bp.route('/veiculos/<int:veiculo_id>', methods=['GET'])
+def obter_veiculo(veiculo_id):
+    veiculo = next((v for v in VEICULOS_MOCK if v['id'] == veiculo_id), None)
+    if veiculo:
+        return jsonify(veiculo)
+    return jsonify({'error': 'Veículo não encontrado'}), 404
+
+@veiculos_bp.route('/veiculos', methods=['POST'])
+def adicionar_veiculo():
+    novo_veiculo = request.get_json(silent=True)
+    if novo_veiculo:
+        return jsonify(novo_veiculo), 201
+    return jsonify({"erro": "O formato da requisição deve ser JSON"}), 400
+
+@veiculos_bp.route('/veiculos/<int:veiculo_id>', methods=['PUT'])
+def atualizar_veiculo(veiculo_id):
+    veiculo = next((v for v in VEICULOS_MOCK if v['id'] == veiculo_id), None)
+    if not veiculo:
+        return jsonify({'error': 'Veículo não encontrado'}), 404
+
+    dados_atualizados = request.get_json(silent=True)
+    if dados_atualizados:
+        veiculo.update(dados_atualizados)
+        return jsonify(veiculo), 200
+    return jsonify({"erro": "O formato da requisição deve ser JSON"}), 400
+
+@veiculos_bp.route('/veiculos/<int:veiculo_id>', methods=['DELETE'])
+def deletar_veiculo(veiculo_id):
+    veiculo = next((v for v in VEICULOS_MOCK if v['id'] == veiculo_id), None)
+    if not veiculo:
+        return jsonify({'error': 'Veículo não encontrado'}), 404
+
+    VEICULOS_MOCK.remove(veiculo)
+    return jsonify({'message': 'Veículo deletado com sucesso'}), 200

@@ -1,6 +1,6 @@
 /* ============================================================
  Arquivo: 02_insercoes_basicas.sql
- Autor(es): Almir Silva; Fabio Benjamin; Gabriel Paiva
+ Autor(es): Benjamin, Fabio; Silva, Almir; Paiva, Gabriel
  Trabalho: LocarsDrive
  Curso/Turma: Desenvolvimento de Sistemas - 213 Matutino
  SGBD: MySQL Versão: 8.0

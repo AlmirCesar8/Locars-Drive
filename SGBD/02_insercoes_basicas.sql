@@ -8,185 +8,169 @@
  Execução esperada: após criação do modelo físico
  ============================================================ */
 
+-- ------------------------------------------------------------
+-- 0. TIPOS DE VEÍCULO (FALTAVA)
+-- ------------------------------------------------------------
 
--- Inserção de funções de usuários
--- Cada função representa um tipo de usuário no sistema (Cliente, Funcionário, Gerente, Admin, Supervisor)
-insert into funcao (id_Funcao, nome_funcao_, descricao)
-values
-(1, 'Cliente', 'Usuário cliente da locadora'), 
-(2, 'Funcionario', 'Funcionário da locadora'),
-(3, 'Gerente', 'Gerente da locadora'), 
-(4, 'Admin', 'Administrador do sistema'), 
-(5, 'Supervisor', 'Supervisor da locadora');
-
--- Inserção de cidades
--- Contém informações de endereço como CEP, bairro, número da casa e complemento
-insert into cidade (id_cidade, nome_cidade, cep, bairro, num_casa, complemento)
-values
-(1, 'São Paulo', '01001000', 'Centro', 101, 'Apto 101'),
-(2, 'Rio de Janeiro', '22040001', 'Copacabana', 202, 'Apto 202'),
-(3, 'Belo Horizonte', '30140071', 'Savassi', 303, 'Apto 303'),
-(4, 'Curitiba', '80420010', 'Batel', 404, 'Apto 404'),
-(5, 'Porto Alegre', '90540000', 'Moinhos de Vento', 505, 'Casa 111');
-
--- Inserção de estados
--- Cada estado está vinculado a uma cidade através da FK
-insert into estado (id_estado, nome_estado, regiao, fk_cidade_id_cidade)
-values
-(1, 'São Paulo', 'Sudeste', 1),
-(2, 'Minas Gerais', 'Sudeste', 3),
-(3, 'Rio de Janeiro', 'Sudeste', 2),
-(4, 'Amazonas', 'Norte', 4),
-(5, 'Acre', 'Norte', 5);
-
--- Inserção de países
--- Cada país está relacionado a um estado específico
-insert into pais (id_pais, sigla_, nome_pais, fk_estado_id_estado)
-values
-(1, 'BR', 'Brasil', 1),
-(2, 'AR', 'Argentina', 2),
-(3, 'US', 'Estados Unidos', 3),
-(4, 'DE', 'Alemanha', 4),
-(5, 'JP', 'Japão', 5);
-
--- Inserção de pagamentos
--- Contém informações sobre o valor, data e método de pagamento
-insert into pagamento_ (id_pagamento, valor, data_pagamento, metodo)
-values
-(1, 500.00, '2025-10-01', 'Cartão de Crédito'),
-(2, 650.00, '2025-10-02', 'Boleto'),
-(3, 800.00, '2025-10-03', 'Pix'),
-(4, 720.00, '2025-10-04', 'Cartão Débito'),
-(5, 950.00, '2025-10-05', 'Dinheiro');
-
--- Inserção de usuários com senha criptografada (SHA2)
--- O campo senha agora está seguro e não armazenado em texto puro
-insert into usuario_  
-(email, nome_completo, senha, data_nasc, cpf, id_cliente, cnh, cargo, id_funcionario, id_admin, usuario__tipo, fk_funcao_id_funcao, fk_cidade_id_cidade, Celular)
-VALUES 
-(AES_ENCRYPT('joao@email.com', 'chaveSegura123'), 'João Silva', SHA2('senha123', 256), '1990-05-12', '12345678901', 1, 'ABC12345678', 'Cliente', 101, 201, 1, 1, 1, '11999990001'),
-
-(AES_ENCRYPT('maria@email.com', 'chaveSegura123'), 'Maria Souza', SHA2('senha456', 256), '1985-07-22', '23456789012', 2, 'DEF23456789', 'Cliente', 102, 202, 1, 2, 2, '11999990002'),
-
-(AES_ENCRYPT('pedro@email.com', 'chaveSegura123'), 'Pedro Lima', SHA2('senha789', 256), '1992-11-03', '34567890123', 3, 'GHI34567890', 'Funcionario', 103, 203, 2, 3, 3, '11999990003'),
-
-(AES_ENCRYPT('ana@email.com', 'chaveSegura123'), 'Ana Oliveira', SHA2('senha321', 256), '1988-02-15', '45678901234', 4, 'JKL45678901', 'Cliente', 104, 204, 1, 4, 4, '11999990004'),
-
-(AES_ENCRYPT('carlos@email.com', 'chaveSegura123'), 'Carlos Pereira', SHA2('senha654', 256), '1995-09-27', '56789012345', 5, 'MNO56789012', 'Funcionario', 105, 205, 2, 5, 5, '11999990005');
-
--- Inserção de adicionais
--- Extras disponíveis para veículos, como GPS, cadeirinha ou seguro
-insert into adicionais (id_adicionais, nome_adicionais, descricao, disponibilidade)
-values
-(1, 'GPS', 'Sistema de navegação GPS', 'disponivel'),
-(2, 'Cadeirinha', 'Cadeirinha infantil até 12 anos', 'disponivel'),
-(3, 'Bagageiro', 'Bagageiro para malas grandes', 'indisponivel'),
-(4, 'Seguro Extra', 'Proteção contra acidentes', 'disponivel'),
-(5, 'Wi-Fi', 'Internet móvel no veículo', 'disponivel');
-
--- Inserção de multas
--- Registro de infrações aplicadas aos clientes, incluindo motivo, valor e data
-insert into multa (id_multa, motivo_multa, valor, data_multa)
-values
-(1, 'Excesso de velocidade', 200.00, '2025-10-01 10:00:00'),
-(2, 'Estacionamento irregular', 150.00, '2025-10-02 12:30:00'),
-(3, 'Danos ao veículo', 500.00, '2025-10-03 15:45:00'),
-(4, 'Atraso na devolução', 100.00, '2025-10-04 09:20:00'),
-(5, 'Não utilização do cinto', 50.00, '2025-10-05 11:10:00');
-
--- Inserção de categorias de veículos
--- Diferentes tipos de veículos disponíveis para locação
-insert into categoria (id_categoria, tipos_categorias)
-values
-(1, 'SUV'),
-(2, 'Sedan'),
-(3, 'Hatch'),
-(4, 'Picape'),
-(5, 'Esportivo');
-
-
--- Inserção de veículos
--- Contém dados de frota, placa, km rodado, status e categoria
-insert into veiculo (id_veiculo, frota, placa, km_rodado, statusveiculo, fk_Categoria_id_Categoria)
-values 
-(1, 1001, 'ABC1234', 12000.50, 'Disponível', 1),
-(2, 1002, 'XYZ5678', 34500.75, 'Indisponível', 2),
-(3, 1003, 'KLM4321', 23000.00, 'Disponível', 1),
-(4, 1004, 'DEF7654', 54000.20, 'Disponível', 3),
-(5, 1005, 'GHI1111', 98765.10, 'Indisponível', 2);
-
-
--- Inserção de locações com seguro
--- Contém informações de aluguel de veículo com datas de início, fim, devolução e valor
-insert into locacao_seguro_ (id_locacao, id_seguro, id_Cliente, id_Veiculo, agencia_retirada, data_inicio, data_fim, data_prevista_devolucao, data_devolucao, valor, fk_pagamento__id_pagamento)
-values
-(1, 101, 1, 1, 'locars Central', '2025-10-01', '2025-10-05', '2025-10-05', '2025-10-05', 500.00, 1),
-(2, 102, 2, 2, 'locars Norte', '2025-10-03', '2025-10-06', '2025-10-06', '2025-10-06', 650.00, 2),
-(3, 103, 3, 3, 'locars Sul', '2025-10-04', '2025-10-08', '2025-10-08', '2025-10-08', 800.00, 3),
-(4, 104, 4, 4, 'locars Leste', '2025-10-02', '2025-10-07', '2025-10-07', '2025-10-07', 720.00, 4),
-(5, 105, 5, 5, 'locars Oeste', '2025-10-05', '2025-10-10', '2025-10-10', '2025-10-10', 950.00, 5);
-
-
--- Inserção de agências
--- Localizações físicas de retirada de veículos
-insert into Agencia (id_Agencia, nome_Agencia, num_Agencia, id_Cidade)
-values
-(1, 'locars Central', 1001, 1),
-(2, 'locars Norte', 1002, 1),
-(3, 'locars Sul', 1003, 2),
-(4, 'locars Leste', 1004, 2),
-(5, 'locars Oeste', 1005, 3);
-
-
--- Inserção de modelos de veículos
-insert into modelo (id_modelo, nome_modelo)
-values
-(1, 'Corolla'),
-(2, 'Civic'),
-(3, 'Golf'),
-(4, 'Hilux'),
-(5, 'Mustang');
-
--- Inserção de tipos de veículos
-insert into tipo_veiculo (id_tipo, nome_tipo)
-values
+INSERT IGNORE INTO Tipo_Veiculo (id_Tipo, Nome_Tipo)
+VALUES
 (1, 'Carro'),
 (2, 'Moto'),
-(3, 'Caminhão'),
-(4, 'Van'),
-(5, 'Ônibus');
+(3, 'Patinete'),
+(4, 'E-Bike');
 
--- Inserção de marcas de veículos
-insert into marca_veiculo (id_marca, nome_marca)
-values
-(1, 'Toyota'),
-(2, 'Honda'),
+-- ------------------------------------------------------------
+-- 1. INSERÇÕES DE BASE (FUNÇÕES, PAÍS, ESTADO)
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO funcao (id_Funcao, nome_funcao, descricao)
+VALUES
+(1, 'Cliente', 'Usuário cliente da locadora'),
+(2, 'Funcionario', 'Funcionário da locadora'),
+(3, 'Gerente', 'Gerente da locadora'),
+(4, 'Admin', 'Administrador do sistema'),
+(5, 'Supervisor', 'Supervisor da locadora');
+
+INSERT IGNORE INTO pais (id_pais, nome_pais, Sigla_)
+VALUES
+(1, 'Brasil', 'BR'),
+(2, 'Argentina', 'AR'),
+(3, 'Estados Unidos', 'US'),
+(4, 'Alemanha', 'DE'),
+(5, 'Japão', 'JP');
+
+INSERT IGNORE INTO estado (id_estado, nome_estado, regiao, fk_Pais_id_Pais)
+VALUES
+(1, 'São Paulo', 'Sudeste', 1),
+(2, 'Rio de Janeiro', 'Sudeste', 1),
+(3, 'Minas Gerais', 'Sudeste', 1),
+(4, 'Bahia', 'Nordeste', 1),
+(5, 'Paraná', 'Sul', 1);
+
+-- ------------------------------------------------------------
+-- 2. INSERÇÃO DE CIDADES
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO cidade (id_cidade, nome_cidade, fk_Estado_id_Estado)
+VALUES
+(1, 'São Paulo', 1),
+(2, 'Guarulhos', 1),
+(3, 'Rio de Janeiro', 2),
+(4, 'Belo Horizonte', 3),
+(5, 'Curitiba', 5);
+
+-- ------------------------------------------------------------
+-- 3. INSERÇÃO DE ENDEREÇOS
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO Endereco (id_Endereco, CEP, Logradouro, Num_Casa, Bairro, Complemento, fk_Cidade_id_Cidade)
+VALUES
+(1, '01311100', 'Av. Paulista', 1000, 'Bela Vista', 'Conj. 101', 1),
+(2, '07190100', 'Rod. Hélio Smidt', 1200, 'Aeroporto', 'Terminal 2', 2),
+(3, '22070010', 'Rua Prudente de Morais', 500, 'Ipanema', NULL, 3),
+(4, '05407000', 'Rua Teodoro Sampaio', 2300, 'Pinheiros', 'Apto. 50', 1);
+
+-- ------------------------------------------------------------
+-- 4. INSERÇÃO DE AGÊNCIAS
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO agencia (id_Agencia, nome_agencia, Num_Agencia, fk_Endereco_id_Endereco)
+VALUES
+(1, 'São Paulo - Centro', 101, 1),
+(2, 'Guarulhos - Aeroporto', 102, 2),
+(3, 'Rio de Janeiro - Sul', 103, 3);
+
+-- ------------------------------------------------------------
+-- 5. VEÍCULOS (Marca, Modelo, Categoria, Veiculo)
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO Marca_Veiculo (id_Marca, Nome_Marca)
+VALUES
+(1, 'Chevrolet'),
+(2, 'Fiat'),
 (3, 'Volkswagen'),
-(4, 'Ford'),
-(5, 'Chevrolet');
+(4, 'Toyota'),
+(5, 'Honda');
 
--- Inserção do histórico de KM dos veículos
--- Para controle da quilometragem registrada em diferentes datas
-insert into historico_km (id_Km, id_Veiculo, Km_Registrado, Data_Registro)
-values
-(1, 1, 12000.50, '2025-10-01'),
-(2, 2, 34500.75, '2025-10-02'),
-(3, 3, 23000.00, '2025-10-03'),
-(4, 4, 54000.20, '2025-10-04'),
-(5, 5, 98765.10, '2025-10-05');
+INSERT IGNORE INTO Modelo (id_Modelo, Nome_Modelo)
+VALUES
+(1, 'Onix Plus'),
+(2, 'Cronos'),
+(3, 'T-Cross'),
+(4, 'Corolla'),
+(5, 'HR-V');
 
--- Inserção de locações detalhadas com seguro
--- Inclui datas de início, fim, previsão de devolução e atraso
-insert into locacao_seguro_ (id_Locacao, id_Seguro, id_Cliente, id_Veiculo, Data_Prevista_Devolucao, Data_Inicio, Data_Fim, Data_Devolucao, Valor, fk_Pagamento__id_Pagamento) 
-values
-(101, 201, 1, 1, '2025-11-01', '2025-10-28', '2025-11-05', '2025-11-05', 500.00, 1),
-(102, 202, 2, 2, '2025-10-30', '2025-10-25', '2025-10-30', '2025-10-30', 650.00, 2),
-(103, 203, 3, 3, '2025-11-03', '2025-11-01', '2025-11-03', '2025-11-03', 800.00, 3);
+INSERT IGNORE INTO Categoria (id_Categoria, Tipos_Categorias)
+VALUES
+(1, 'Sedan Compacto'),
+(2, 'Sedan Médio'),
+(3, 'SUV Compacto'),
+(4, 'Hatch'),
+(5, 'Premium');
 
-insert into avaliacao (id_veiculo, id_usuario, nota, comentario)
-values
-(1, 1, 5, 'Veículo excelente!'),
-(2, 2, 4, 'Muito bom, apenas alguns detalhes.'),
-(3, 3, 3, 'Poderia ser melhor, mas funcionou.'),
-(1, 4, 5, 'Tudo perfeito. Recomendo!'),
-(2, 5, 2, 'Tive problemas com a limpeza.');
+INSERT IGNORE INTO Veiculo (id_Veiculo, Frota, Placa, Km_Rodado, StatusVeiculo,
+                             fk_Categoria_id_Categoria, fk_Marca_id_Marca, fk_Modelo_id_Modelo)
+VALUES
+(1, 2025001, 'ABC1234', 12000.50, 'Disponível', 1, 1, 1),
+(2, 2025002, 'XYZ9876', 34500.00, 'Indisponível', 3, 3, 3),
+(3, 2025003, 'DEF5678', 23000.75, 'Disponível', 2, 4, 4);
+
+-- ------------------------------------------------------------
+-- 6. USUÁRIOS
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO Usuario_ (id_Usuario, Email, Nome_Completo, Senha, Data_Nasc, CPF, CNH,
+                              Cargo, Salario, Pontuacao_Reputacao, fk_Funcao_id_Funcao,
+                              fk_Endereco_id, id_Cliente, id_Funcionario, id_Admin, tipo_perfil)
+VALUES
+(1, 'roberto.admin@locarsdrive.com', 'Roberto Campos (Admin)', '$2b$12$...', '1990-05-15',
+ '12345678901', 'ABC12345678', 'Administrador Geral', 10000.00, 5.0,
+ 4, 4, 1, 1, 1, 'misto'),
+
+(2, 'joao.cliente@mail.com', 'João Silva', '$2b$12$...', '1985-11-20',
+ '98765432109', 'DEF87654321', NULL, 0.00, 4.5,
+ 1, NULL, 2, 0, 0, 'alugador'),
+
+(3, 'maria.func@mail.com', 'Maria Souza (Func)', '$2b$12$...', '1995-03-10',
+ '45612378900', 'GHI09876543', 'Atendente', 3000.00, 5.0,
+ 2, NULL, 0, 2, 0, 'locador');
+
+-- ------------------------------------------------------------
+-- 7. ALUGUEL E RELACIONADAS
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO aluguel (id_aluguel, fk_usuario_id, fk_veiculo_id,
+                            data_retirada, data_devolucao_prevista, data_devolucao_real,
+                            status, valor_diaria, valor_total_previsto)
+VALUES
+(1, 2, 1, '2025-10-01 08:00:00', '2025-10-05 10:00:00', '2025-10-05 10:30:00', 'Devolvido', 120.00, 480.00),
+(2, 2, 2, '2025-10-03 14:00:00', '2025-10-06 17:00:00', '2025-10-06 16:40:00', 'Devolvido', 150.00, 450.00),
+(3, 1, 3, '2025-10-04 16:00:00', '2025-10-10 16:00:00', NULL, 'Em Uso', 130.00, 780.00);
+
+INSERT IGNORE INTO vistoria (id_vistoria,fk_aluguel_id,tipo,nivel_combustivel,
+                             quilometragem,avarias_json,data_vistoria)
+VALUES
+(1,1,'saida',0.80,12010,'{"amassados":[],"arranhoes":[]}','2025-10-01 09:00:00'),
+(2,1,'entrada',0.60,12045,'{"amassados":["parachoque"]}','2025-10-05 10:30:00'),
+(3,2,'saida',0.90,34510,'{}','2025-10-03 14:00:00'),
+(4,2,'entrada',0.40,34590,'{"arranhoes":["lateral"]}','2025-10-06 16:40:00'),
+(5,3,'saida',1.00,23010,'{}','2025-10-04 16:00:00');
+
+INSERT IGNORE INTO notificacao (id_notificacao, mensagem, data_envio, fk_usuario_id)
+VALUES
+(1,'Seu veículo foi reservado com sucesso!','2025-10-01 08:00:00',1),
+(2,'Pagamento confirmado.','2025-10-02 09:30:00',2),
+(3,'Lembrete: Sua locação termina em 24h.','2025-10-09 16:00:00',1);
+
+-- ------------------------------------------------------------
+-- 8. AVALIAÇÕES
+-- ------------------------------------------------------------
+
+INSERT IGNORE INTO avaliacao_servico
+(id_avaliacao, nota, comentarios, data_avaliacao, fk_aluguel_id)
+VALUES
+(1,5,'Excelente atendimento.','2025-10-06',1),
+(2,4,'Boa experiência.','2025-10-07',2),
+(3,5,'Veículo impecável.','2025-10-08',3),
+(4,3,'Atraso na entrega.','2025-10-10',4),
+(5,4,'Recomendaria a amigos.','2025-10-12',5);

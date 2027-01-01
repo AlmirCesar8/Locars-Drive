@@ -1,0 +1,332 @@
+/* ================================
+    PERFIL - DASHBOARD
+================================ */
+
+/* Layout geral */
+.perfil-main {
+    background: #f5f6fa;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.perfil-wrapper {
+    display: flex;
+    width: 95%;
+    max-width: 1300px;
+    gap: 25px;
+}
+
+/* ===================
+    SIDEBAR
+=================== */
+.perfil-sidebar {
+    width: 260px;
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 18px;
+    height: fit-content;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 20px;
+}
+
+.perfil-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.perfil-sidebar ul li {
+    margin-bottom: 18px;
+}
+
+.perfil-sidebar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.perfil-sidebar ul li a:hover {
+    /* CORREÇÃO: Hover padrão ajustado para #DDD */
+    background: #ddd; 
+}
+
+.perfil-sidebar ul li a.ativo {
+    /* CORREÇÃO: Fundo ativo de #2F55D4 para #000 */
+    background: #000;
+    color: #fff;
+}
+
+/* =======================
+    CONTENT
+======================= */
+.perfil-content {
+    flex: 1;
+}
+
+/* HEADER */
+.perfil-header {
+    /* CORREÇÃO: Fundo de #2F55D4 para #000 */
+    background: #000;
+    color: white;
+    padding: 25px 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.perfil-header-inner {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.perfil-avatar {
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.perfil-identidade h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.perfil-identidade .email {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* ======================
+    BODY & COLUMNS
+====================== */
+
+.perfil-container {
+    display: flex;
+    gap: 25px;
+}
+
+/* left column */
+.col-left {
+    width: 33%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* right column */
+.col-right {
+    width: 67%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Cards padrões */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Info Conta */
+.info-conta .info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.info-conta i {
+    /* CORREÇÃO: Cor do ícone de #2F55D4 para #000 */
+    color: #000;
+}
+
+/* Assinatura */
+.assinatura-card .badge {
+    /* CORREÇÃO: Fundo do badge de #2F55D4 para #000 */
+    background: #000;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.assinatura-card .assinatura-price {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.assinatura-card .assinatura-price span {
+    font-size: 14px;
+}
+
+.assinatura-card ul {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.assinatura-card li {
+    margin-bottom: 8px;
+}
+
+/* Mini cards */
+.cards-resumo {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.mini.card {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border-radius: 18px;
+}
+
+.mini-icon {
+    /* CORREÇÃO: Fundo do ícone de #2F55D4 para #000 */
+    background: #000;
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+}
+
+.mini-body h4 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.mini-body p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Atividade */
+.atividade p.muted {
+    color: #888;
+    font-size: 15px;
+}
+
+/* =======================
+    RESPONSIVIDADE
+======================= */
+
+@media (max-width: 900px) {
+    .perfil-wrapper {
+        flex-direction: column;
+    }
+    .perfil-sidebar {
+        width: 100%;
+        position: static;
+    }
+    .perfil-container {
+        flex-direction: column;
+    }
+    .col-left, .col-right {
+        width: 100%;
+    }
+}
+
+/* ================================
+   CARD DE ASSINATURA - CORRIGIDO
+================================ */
+
+.assinatura-card {
+    border-radius: 18px;
+    padding: 25px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+/* Topo do card */
+.assinatura-top {
+    text-align: center;
+}
+
+.assinatura-top .badge {
+    background: #000;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Preço */
+.assinatura-price {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.assinatura-price span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Validade */
+.assinatura-valid {
+    font-size: 14px;
+    color: #666;
+    margin-top: 6px;
+}
+
+/* Lista de benefícios */
+.beneficios {
+    margin-top: 18px;
+    padding-left: 20px;
+}
+
+.beneficios li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* Botão */
+.btn-upgrade {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    background: #000;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-upgrade:hover {
+    background: #222;
+}
+
+.assinatura-card .badge {
+    background: #000;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+

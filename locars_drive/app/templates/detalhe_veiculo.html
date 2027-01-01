@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Detalhe do Veículo{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/detalhe.css') }}">
+
+<section class="detalhe-main">
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('locacao.locacao') }}">Veículos</a> / 
+            <span>{{ marca_nome }} {{ modelo_nome }}</span>
+        </div>
+
+        <div class="detalhe-wrapper">
+
+            <!-- COLUNA PRINCIPAL -->
+            <main class="detalhe-col-principal">
+
+                <div class="veiculo-header">
+                    <h1>{{ marca_nome }} {{ modelo_nome }}</h1>
+
+                    <!-- Avaliação fictícia só para estilização -->
+                    <div class="avaliacao">
+                        <i class="fa-solid fa-star"></i> 
+                        <span>5.0 (0 avaliações)</span>
+                    </div>
+                </div>
+
+                <!-- FOTO PRINCIPAL -->
+                <div class="galeria-fotos">
+                    <img 
+                        src="{{ url_for('static', filename='uploads/' ~ veiculo.imagem_principal) }}"
+                        
+                        alt="Imagem do veículo"
+                        class="imagem-principal">
+                </div>
+
+                <!-- ESPECIFICAÇÕES -->
+                <div class="detalhe-card">
+                    <h2>Especificações</h2>
+
+                    <ul class="lista-especificacoes">
+                        <li><i class="fa-solid fa-car"></i> Tipo: 
+                            <span>{{ tipo_nome }}</span>
+                        </li>
+
+                        <li><i class="fa-solid fa-tag"></i> Categoria: 
+                            <span>{{ categoria_nome }}</span>
+                        </li>
+
+                        <li><i class="fa-solid fa-gauge-high"></i> Km Rodado: 
+                            <span>{{ veiculo.Km_Rodado }}</span>
+                        </li>
+
+                        <li><i class="fa-solid fa-car-side"></i> Ano da Frota: 
+                            <span>{{ veiculo.Frota }}</span>
+                        </li>
+
+                        <li><i class="fa-solid fa-shield-halved"></i> Status: 
+                            <span>{{ veiculo.StatusVeiculo }}</span>
+                        </li>
+
+                        <li><i class="fa-solid fa-id-card"></i> Placa: 
+                            <span>{{ veiculo.Placa }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- DESCRIÇÃO GENÉRICA -->
+                <div class="detalhe-card">
+                    <h2>Descrição</h2>
+                    <p>Veículo disponível para locação. Para mais características,
+                       adicione campos ao modelo Veículo futuramente.</p>
+                </div>
+
+            </main>
+
+            <!-- COLUNA LATERAL (RESERVA) -->
+            <aside class="detalhe-col-reserva">
+
+                <div class="card-reserva">
+
+                    <div class="preco-base">
+                        <span class="preco-valor">R$ {{ preco_base }}</span>
+                        <span class="preco-unidade">/ dia</span>
+                    </div>
+
+                    <form action="{{ url_for('locacao.locacao') }}" method="POST">
+
+                        <input type="hidden" name="veiculo_id" value="{{ veiculo.id_Veiculo }}">
+
+                        <div class="form-group">
+                            <label>Data e Hora de Retirada</label>
+                            <input type="datetime-local" name="data_retirada" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data e Hora de Devolução</label>
+                            <input type="datetime-local" name="data_devolucao" required>
+                        </div>
+
+                        <a href="{{ url_for('locacao.locacao') }}" class="btn btn-primary btn-checkout">
+                            Reservar Agora <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </form>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
